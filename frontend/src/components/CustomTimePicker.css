@@ -1,0 +1,108 @@
+.custom-time-picker {
+  position: relative;
+  width: 100%;
+}
+
+.time-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0.85rem 1rem;
+  background-color: var(
+    --color-surface
+  ); /* Fallback for unsupported browsers */
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text-medium);
+}
+
+.time-display:hover {
+  border-color: var(--color-primary);
+}
+
+.time-display .meridiem {
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--color-border);
+  color: var(--color-text-medium);
+}
+
+.time-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  height: 200px;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.time-column {
+  flex: 1;
+  overflow-y: scroll;
+  -ms-overflow-style: none; /* IE and Edge */
+  /* scrollbar-width: none; /* Firefox - Not supported by Chrome < 121, Safari, Safari on iOS, Samsung Internet */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.time-column::-webkit-scrollbar {
+  display: none;
+}
+
+.time-option {
+  padding: 0.75rem 0;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+.time-option:hover {
+  background-color: var(--color-border);
+}
+
+.time-option.selected {
+  background-color: var(--color-primary);
+  color: white;
+  font-weight: 700;
+}
+
+/* ... (keep all your existing styles for the time picker) ... */
+
+.time-option {
+  padding: 0.75rem 0;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+.time-option:hover {
+  background-color: var(--color-border);
+}
+
+.time-option.selected {
+  background-color: var(--color-primary);
+  color: white;
+  font-weight: 700;
+}
+
+/* --- ADD THIS NEW STYLE --- */
+.time-option.disabled {
+  color: var(--color-text-medium);
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: transparent !important; /* Override hover effect */
+}

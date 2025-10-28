@@ -1,0 +1,84 @@
+/* Container to manage the two lists, now with a single-column focus */
+.timers-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+  max-width: 40rem;
+  height: 100%;
+}
+
+.timers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timers-list h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary-dark);
+}
+
+.no-timers-message {
+  background-color: color-mix(in srgb, var(--color-surface), transparent 50%);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  color: var(--color-text-medium);
+  border: 2px dashed var(--color-border);
+}
+
+/* Shared styles for all timer cards */
+.timer-card {
+  text-align: left;
+  padding: 1.5rem;
+}
+
+/* --- NEW: Style for the task name --- */
+.task-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin: 0 0 0.75rem 0; /* Add some space below the title */
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border); /* Add a subtle separator line */
+  word-break: break-word; /* Prevents long names from overflowing */
+}
+/* --- END NEW --- */
+
+.timer-card p {
+  margin: 0.25rem 0;
+  color: var(--color-text-medium);
+}
+
+.timer-card strong {
+  color: var(--color-text-dark);
+}
+
+/* Specific style for ACTIVE timers */
+.timer-card.active {
+  border-top: 4px solid var(--color-accent);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.time-left {
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+
+/* Specific style for UPCOMING timers */
+.timer-card.upcoming {
+  border-top: 4px solid var(--color-primary);
+  opacity: 0.9;
+}
+
+.time-starts-in {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-top: 0.75rem;
+}

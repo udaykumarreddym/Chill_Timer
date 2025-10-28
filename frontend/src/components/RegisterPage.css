@@ -1,0 +1,90 @@
+.register-card {
+  width: 100%;
+  max-width: 28rem;
+  text-align: center;
+  border-top-color: var(--color-accent);
+}
+
+.register-card h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-dark);
+}
+
+.register-subtitle {
+  color: var(--color-text-medium);
+  margin-bottom: 2rem;
+}
+
+/* Form Styles */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  /* CHANGED: Reduced the gap between each input group */
+  gap: 1rem; /* Was 1.25rem */
+  text-align: left;
+}
+
+.input-group label {
+  font-weight: 600;
+  color: var(--color-text-medium);
+  /* CHANGED: Reduced the space between the label and the input box */
+  margin-bottom: 0.25rem; /* Was 0.5rem */
+  display: block;
+}
+
+.input-group input {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  box-sizing: border-box;
+  background-color: color-mix(
+    in srgb,
+    var(--color-surface),
+    var(--color-background) 50%
+  );
+  color: var(--color-text-dark);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-size: 1rem;
+}
+
+.input-group input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary), transparent 80%);
+}
+
+.register-btn {
+  width: 100%;
+  /* CHANGED: Reduced the extra space above the button */
+  margin-top: 0.75rem; /* Was 1rem */
+}
+
+/* Re-using error-message styles */
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Link to switch to the login page */
+.login-link {
+  margin-top: 2rem;
+  color: var(--color-text-medium);
+}
+
+.login-link a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}

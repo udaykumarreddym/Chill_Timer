@@ -1,0 +1,95 @@
+/* --- Global Styles & Variables --- */
+:root {
+  --color-primary: #ff6b6b;
+  --color-primary-dark: #ff4d4d;
+  --color-secondary: #a8edea;
+  --color-text: #333;
+  --color-text-light: #555;
+  --color-bg-light: #ffffff;
+  --color-border: #e2e8f0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  background-attachment: fixed;
+  margin: 0;
+  color: var(--color-text);
+  min-height: 100%;
+}
+
+/* --- Main App Layout --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+  width: 100%;
+  padding-top: 80px; /* Space for the fixed Navbar */
+  padding-bottom: 2rem;
+}
+
+.app-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* --- General Reusable Component Styles --- */
+.card {
+  background-color: var(--color-bg-light);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+.btn--primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+.btn--cancel {
+  background-color: #eee;
+  color: #555;
+}
+.btn--cancel:hover {
+  background-color: #ddd;
+}
+
+.error-message {
+  color: #721c24;
+  background-color: #f8d7da;
+  padding: 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+  text-align: center;
+}
+.success-message {
+  color: #155724;
+  background-color: #d4edda;
+  padding: 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+  text-align: center;
+}

@@ -1,0 +1,111 @@
+/* ============================================= */
+/*          Main Page & Card Styling             */
+/* ============================================= */
+
+/* This can be a global style in a parent CSS file if you prefer */
+.app-section {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.app-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #333;
+  font-weight: 700;
+  font-size: 1.75rem;
+}
+
+/* Base card style used for each feedback item */
+.card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+/* Styles for the text inside each feedback card */
+.card h4 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #1a202c; /* A darker text color for titles */
+}
+
+.card p {
+  margin: 0.5rem 0;
+  color: #4a5568; /* A softer text color for paragraphs */
+  line-height: 1.6;
+}
+
+/* Style for the quoted prompt text */
+.card p em {
+  color: #718096; /* A lighter, italicized text for quotes */
+  background-color: #f7fafc;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  display: inline-block; /* Ensures padding is applied correctly */
+  margin-top: 0.25rem;
+}
+
+/* Style for the "Your Rating" text to make it stand out */
+.card p strong {
+  color: #2d3748;
+}
+
+/* ============================================= */
+/*          Star Rating Component Styling        */
+/* ============================================= */
+/* Note: You can keep these styles here or move them to a more
+   general file like Modals.css if the StarRatingInput is used elsewhere. */
+
+.star-rating {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-start; /* Align stars to the left inside the card */
+  gap: 0.25rem;
+}
+
+.star-rating span {
+  font-size: 2.25rem; /* A good size for clicking */
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+.star-rating span:hover {
+  transform: scale(1.1); /* Slightly enlarge star on hover */
+}
+
+.star-empty {
+  color: #e2e8f0; /* Light gray for an unselected star */
+}
+
+.star-filled {
+  color: #f5c518; /* A nice gold color for a selected star */
+}
+
+
+/* ============================================= */
+/*       Feedback Message Styling                */
+/* ============================================= */
+
+.success-message {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+  background-color: #d4edda;
+  color: #155724;
+  text-align: center;
+  border: 1px solid #c3e6cb;
+}
+
+.error-message {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+  background-color: #f8d7da;
+  color: #721c24;
+  text-align: center;
+  border: 1px solid #f5c6cb;
+}

@@ -1,0 +1,23 @@
+.home-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.home-content p {
+  color: var(--color-text-medium);
+  max-width: 48rem;
+  margin: 0 auto 1.5rem auto;
+  font-size: 1.1rem;
+}
+
+/* Add this class to your existing Home.css file */
+.home-cta-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text-medium);
+    max-width: 40rem;
+    margin: 1.5rem auto;
+}

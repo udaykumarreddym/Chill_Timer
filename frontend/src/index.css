@@ -1,0 +1,166 @@
+/* --- DYNAMIC COLOR PALETTES --- */
+
+/* 1. Default Light Theme (also used as fallback) */
+:root,
+[data-theme="light"] {
+  --color-primary: #4f46e5; /* Indigo */
+  --color-primary-dark: #3730a3; /* Darker Indigo */
+  --color-accent: #10b981; /* Emerald Green */
+  --color-background: #f9fafb; /* Very Light Gray */
+  --color-surface: #ffffff; /* White (for cards) */
+  --color-text-dark: #1f2937; /* Dark Gray */
+  --color-text-medium: #4b5563; /* Medium Gray */
+  --color-border: #e5e7eb; /* Light Gray Border */
+  --gradient-background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+}
+
+/* 2. Dark Theme */
+[data-theme="dark"] {
+  --color-primary: #818cf8; /* Lighter Indigo */
+  --color-primary-dark: #6366f1; /* Indigo */
+  --color-accent: #34d399; /* Lighter Emerald */
+  --color-background: #111827; /* Very Dark Gray */
+  --color-surface: #1f2937; /* Dark Gray (for cards) */
+  --color-text-dark: #f9fafb; /* Light Gray Text */
+  --color-text-medium: #9ca3af; /* Medium Gray Text */
+  --color-border: #374151; /* Darker Border */
+  --gradient-background: linear-gradient(135deg, #1e293b 0%, #3730a3 100%);
+}
+
+/* 3. Ocean Theme */
+[data-theme="ocean"] {
+  --color-primary: #0ea5e9; /* Sky Blue */
+  --color-primary-dark: #0284c7; /* Darker Sky Blue */
+  --color-accent: #f59e0b; /* Amber/Gold */
+  --color-background: #f0f9ff; /* Very Light Blue */
+  --color-surface: #ffffff; /* White */
+  --color-text-dark: #0c4a6e; /* Dark Blue Text */
+  --color-text-medium: #075985; /* Medium Blue Text */
+  --color-border: #bae6fd; /* Light Blue Border */
+  --gradient-background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* --- GLOBAL STYLES --- */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-dark);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- SHARED LAYOUTS & UTILITIES --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+main {
+  flex-grow: 1;
+  height: 100%;
+}
+
+.app-section {
+  height: 100%;
+  padding: 2rem 1.5rem;
+  background-image: var(--gradient-background);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 1s ease-out;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.card {
+  background-color: var(--color-surface);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  border-top: 4px solid var(--color-primary);
+  transition: transform 0.3s ease, background-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.3s ease, transform 0.15s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+.btn--primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+}
+.btn--secondary {
+  background-color: var(--color-accent);
+  color: white;
+}
+.btn--secondary:hover {
+  background-color: var(--color-accent); /* Fallback for unsupported browsers */
+}
+.btn--cancel {
+  background-color: var(--color-border);
+  color: var(--color-text-medium);
+}
+.btn--cancel:hover {
+  background-color: var(--color-border);
+  background-color: rgba(186, 230, 253, 0.9);
+}
+/* ... (keep all your existing global styles) ... */
+
+/* Add this class to prevent scrolling when the mobile menu is open */
+body.no-scroll {
+  overflow: hidden;
+}

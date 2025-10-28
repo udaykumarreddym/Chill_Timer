@@ -1,0 +1,6 @@
+__pycache__
+*.pkl
+venv/
+*.pyc
+work_tracker.db
+model/performance_score_model.pkl

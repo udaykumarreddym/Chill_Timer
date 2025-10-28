@@ -1,0 +1,82 @@
+/* --- THEME-AWARE STYLES FOR THE LOG FORM --- */
+
+/* The main card container uses CSS variables, so it will change with the theme. */
+.log-form-card {
+  background-color: var(--color-surface);
+  border-top: 4px solid var(--color-primary);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 40rem;
+  text-align: left;
+}
+
+/* The header and title will now use the correct text color for the current theme. */
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-header h2 {
+  color: var(--color-text-dark);
+}
+
+/* The form body provides the layout and gap between inputs. */
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* The text input now uses variables for its colors. */
+.text-input {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  box-sizing: border-box;
+  background-color: var(
+    --color-background
+  ); /* Use the page background for a subtle effect */
+  color: var(--color-text-dark);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.3s;
+  font-size: 1rem;
+}
+
+.text-input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary), transparent 80%);
+}
+
+/* The layout for the time pickers remains the same. */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Labels will now use the correct medium text color for the current theme. */
+.input-group label {
+  font-weight: 600;
+  color: var(--color-text-medium);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* The button container's border now uses the theme's border color. */
+.log-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  transition: border-color 0.3s;
+}
